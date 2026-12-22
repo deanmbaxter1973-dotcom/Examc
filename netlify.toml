@@ -1,24 +1,8 @@
 [build]
-  command = "python3 -m zipfile -e exam-chronicle-ec-v58.zip release-ec-v58"
-  publish = "release-ec-v58"
+  command = "python3 -m zipfile -e exam-chronicle-ec-v59.zip release-ec-v59"
+  publish = "release-ec-v59"
 
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-
-[[headers]]
-  for = "/*.js"
-  [headers.values]
-    Cache-Control = "public,max-age=0,must-revalidate"
-
-[[headers]]
-  for = "/icons/*"
-  [headers.values]
-    Cache-Control = "public,max-age=604800"

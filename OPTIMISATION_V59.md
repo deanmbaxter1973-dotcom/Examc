@@ -1,0 +1,8 @@
+# ExamChronicle ec-v59 — optimisation release
+Baseline: ec-v58, production GitHub commit 922b3613525e0011ef120509ec866149664dfe3f (22 December 2026).
+- JavaScript minified using esbuild; existing React 18.3.1 and Lucide 0.383.0 CDN dependencies retained. Exact embedded logo extracted to JPEG. Hashed JS assets, immutable headers and no-cache HTML/service worker.
+- Topic rows rendered once per viewport, rather than desktop and mobile simultaneously. Topic-specific filters reset on navigation; search trims input and performs a single filter pass.
+- Reordering saves once and preserves verification status and filtered-out questions; desktop header aligned with drag handle. Mobile touch cleanup avoids stale event targets.
+- Service worker precaches complete shell atomically, uses network-first navigation, caches only explicit app resources and CDN static scripts/styles/fonts; APIs and POST excluded. First offline availability of CDN dependencies requires an online visit after worker has acquired control, and has not been verified on physical iOS.
+- Existing source still has duplicate-key warnings (including Tudors/Russia topic map); last-write semantics left unchanged to preserve content. AI and remote sync not exercised.
+- Live v58 onboarding, Medicine navigation and 2025 filter verified. v59 static build, source equivalence (174 topics, 2,717 quiz records, 619 past-paper records), reorder provenance, responsive SSR and mocked service-worker lifecycle passed. Local SSR used React 19 and mocked Lucide because exact dependencies were unavailable; deployed app still uses React 18.3.1. No direct v59 browser or physical-device test until staged/deployed.
