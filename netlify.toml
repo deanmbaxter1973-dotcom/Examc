@@ -1,5 +1,6 @@
 [build]
-  publish = "exam-chronicle-deploy (1)"
+  command = "python3 -m zipfile -e exam-chronicle-ec-v57.zip release-ec-v57"
+  publish = "release-ec-v57"
 
 [[redirects]]
   from = "/*"
